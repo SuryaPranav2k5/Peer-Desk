@@ -1,0 +1,14 @@
+{
+  "name": "peerdesk",
+  "version": "1.0.0",
+  "description": "PeerDesk study-pod resource & Q&A hub",
+  "private": true,
+  "scripts": {
+    "start": "concurrently -n \"API,WEB\" -c \"blue,green\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
