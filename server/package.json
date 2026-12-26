@@ -4,6 +4,7 @@
   "description": "PeerDesk study-pod resource & Q&A hub API",
   "main": "src/index.js",
   "scripts": {
+    "build": "echo \"No build step required\"",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "test": "jest --runInBand"
