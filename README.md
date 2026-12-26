@@ -85,10 +85,34 @@ A lightweight MERN study-pod resource & Q&A hub where project teams share notes,
 ### Pod Analytics Tab
 ![Pod Analytics Tab](docs/screenshots/analytics.png)
 
-## AI Development Notes
+## AI Development Notes (Code0)
 
-- **Scaffolding & Architecture**: Used AI assistance to scaffold the Express + Mongoose folder structure, Zod validation middleware, and React + Recharts frontend pages; verified all API routes by running the Jest + Supertest suite against an in-memory MongoDB instance.
-- **Test Coverage**: Implemented 7 integration test suites in `server/tests/api.test.js` covering registration/duplicate email (`409`), login/bad password (`401`), JWT protection (`401`), public & private pod flows (invite codes, pending owner approval, code rotation, leave pod), resource validation failures (`400` including `javascript:` URL rejection), `$text` + partial-word search, comments, and analytics aggregation.
+Used **Code0** with multiple models across backend, frontend, testing, and deployment tasks, verifying every change locally and in production:
+
+1. **Backend API & Mongoose Schema Scaffolding**
+   - *Asked*: Scaffold the Express + Mongoose folder structure (`User`, `Pod`, `Resource` with `$text` index, `Comment`), bcrypt/JWT auth, Zod validation, and centralized error handling.
+   - *Output*: Generated `server/src/models/*`, `server/src/routes/*`, `server/src/middleware/*`, and `server/src/config/db.js` with an automatic `mongodb-memory-server` fallback.
+   - *Verified & Kept*: Verified route status codes (`400`/`401`/`403`/`404`/`409`) by running `npm test` against `mongodb-memory-server` and kept the Zod-only validation approach (removing any need for `express-validator`).
+
+2. **React Frontend & Recharts Analytics Dashboard**
+   - *Asked*: Build the React 19 + Vite frontend pages (`AuthPage`, `DashboardPage`, `PodPage`, `ResourceDetailPage`, `AnalyticsTab`) connected to the Express API.
+   - *Output*: Created the page components, `AuthContext`, `api.js` client, and Recharts visualizations (`BarChart`, `PieChart`, `AreaChart`) fed by `GET /api/analytics/pod/:id`.
+   - *Verified & Changed*: Ran the app locally with `npm start`, inspected the UI across flows, and refined the pod header, `MembersPopover`, `InvitePopover`, and `InviteCodePill` so pod ownership, member lists, and private invite codes are self-explanatory.
+
+3. **Private Pod Invite & Owner-Approval Workflow**
+   - *Asked*: Support both public and private pods where private pods require an invite code and explicit owner approval before granting access.
+   - *Output*: Added `visibility`, `inviteCode`, `pendingMembers`, `POST /api/pods/join-by-code` (`202` pending), and owner-only `accept`/`reject` + `rotate-invite` endpoints.
+   - *Verified & Changed*: Tested `403` enforcement for non-members and non-owners in `server/tests/api.test.js`, and added `409` responses when a user is already a member or already has a pending request.
+
+4. **Security & Edge-Case Hardening**
+   - *Asked*: Audit edge cases across search, URL handling, auth abuse, and delete permissions.
+   - *Output*: Added `http(s)` URL validation in `resources.js` (rejecting `javascript:` URLs), `express-rate-limit` on `/api/auth`, a regex-escaped partial-word fallback after `$text` search, and `403` checks on resource/comment deletion.
+   - *Verified & Kept*: Added negative integration tests in `server/tests/api.test.js` (`7/7` passing) confirming unauthorized pod members receive `403` on resource/comment deletion.
+
+5. **Deployment & Fresh-Clone Packaging**
+   - *Asked*: Prepare the repository for MongoDB Atlas, Render (backend), and Vercel (frontend), and resolve Render's missing `build` script error.
+   - *Output*: Added `client/vercel.json` for SPA rewrites, a `build` script in `server/package.json`, and a root `postinstall` script in `package.json` so `npm install && npm start` installs `server/` and `client/`.
+   - *Verified & Kept*: Verified the live deployment end-to-end at `https://peer-desk-ten.vercel.app` (registration returning `201` from Render and loading the dashboard).
 
 ## Known Limitations & Next Steps
 
