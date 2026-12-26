@@ -4,6 +4,7 @@
   "description": "PeerDesk study-pod resource & Q&A hub",
   "private": true,
   "scripts": {
+    "postinstall": "npm --prefix server install && npm --prefix client install",
     "start": "concurrently -n \"API,WEB\" -c \"blue,green\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "test": "npm --prefix server test",
     "build": "npm --prefix client run build"

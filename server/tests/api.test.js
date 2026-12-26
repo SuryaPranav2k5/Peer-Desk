@@ -284,6 +284,28 @@ describe('PeerDesk API', () => {
       .set('Authorization', `Bearer ${bobToken}`)
       .send({ text: 'Great breakdown of text indexes!' });
     expect(commentRes.status).toBe(201);
+    const commentId = commentRes.body.comment._id;
+
+    // Register a 3rd user (Carol) who joins the pod; she cannot delete Alice's resource or Bob's comment
+    const carolReg = await request(app).post('/api/auth/register').send({
+      name: 'Carol',
+      email: 'carol@example.com',
+      password: 'password123',
+    });
+    const carolToken = carolReg.body.token;
+    await request(app)
+      .post(`/api/pods/${podId}/join`)
+      .set('Authorization', `Bearer ${carolToken}`);
+
+    const unauthDelResource = await request(app)
+      .delete(`/api/resources/${resourceId}`)
+      .set('Authorization', `Bearer ${carolToken}`);
+    expect(unauthDelResource.status).toBe(403);
+
+    const unauthDelComment = await request(app)
+      .delete(`/api/resources/${resourceId}/comments/${commentId}`)
+      .set('Authorization', `Bearer ${carolToken}`);
+    expect(unauthDelComment.status).toBe(403);
 
     const listCommentsRes = await request(app)
       .get(`/api/resources/${resourceId}/comments`)
@@ -297,7 +319,7 @@ describe('PeerDesk API', () => {
     expect(analyticsRes.status).toBe(200);
     expect(analyticsRes.body.summary.totalResources).toBe(2);
     expect(analyticsRes.body.summary.totalComments).toBe(1);
-    expect(analyticsRes.body.summary.memberCount).toBe(2);
+    expect(analyticsRes.body.summary.memberCount).toBe(3);
     expect(analyticsRes.body.resourcesByTag.length).toBeGreaterThanOrEqual(3);
     expect(analyticsRes.body.activityByDay.length).toBeGreaterThanOrEqual(1);
   });

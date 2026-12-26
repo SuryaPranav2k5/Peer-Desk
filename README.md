@@ -2,6 +2,8 @@
 
 A lightweight MERN study-pod resource & Q&A hub where project teams share notes, links, and file references, tag and full-text search them, discuss them inline, and view pod activity analytics.
 
+**Live Demo**: https://peer-desk-ten.vercel.app *(first request may take ~30–50s while the free Render backend wakes up)*
+
 ## Features
 
 - **JWT Authentication & Rate Limiting**: Register, login, and session persistence via `bcryptjs` password hashing and Bearer JWT tokens (`/api/auth/*`), protected with `express-rate-limit`.
@@ -16,7 +18,7 @@ A lightweight MERN study-pod resource & Q&A hub where project teams share notes,
 
 ## Tech Stack
 
-- **Frontend**: React 19, Vite, React Router, Recharts, Lucide Icons
+- **Frontend**: React 19, Vite, React Router, Recharts, Lucide Icons, Custom CSS (CSS variables in `client/src/index.css`)
 - **Backend**: Node.js, Express, Mongoose, Zod, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, Helmet, CORS, `express-rate-limit`
 - **Database**: MongoDB (supports `MONGODB_URI` for Atlas/local MongoDB, with automatic `mongodb-memory-server` fallback for local dev/testing)
 - **Testing**: Jest + Supertest + `mongodb-memory-server`
@@ -33,13 +35,12 @@ A lightweight MERN study-pod resource & Q&A hub where project teams share notes,
 
 ## Setup & Installation
 
-1. **Install server dependencies**:
+1. **Install all dependencies** (from the repo root — `postinstall` automatically installs `server/` and `client/`):
    ```bash
-   cd server
    npm install
    ```
 
-2. **Configure environment variables**:
+2. **Configure environment variables** (optional for local dev):
    Copy `server/.env.example` to `server/.env`:
    ```env
    PORT=5000
@@ -49,13 +50,7 @@ A lightweight MERN study-pod resource & Q&A hub where project teams share notes,
    USE_MEMORY_DB=true
    ```
    - To use MongoDB Atlas or a local `mongod` instance, set `MONGODB_URI` and set `USE_MEMORY_DB=false`.
-   - Leave `MONGODB_URI` empty with `USE_MEMORY_DB=true` to run against an automatic in-memory MongoDB instance during development.
-
-3. **Install client dependencies**:
-   ```bash
-   cd ../client
-   npm install
-   ```
+   - Leave `MONGODB_URI` empty with `USE_MEMORY_DB=true` (or omit `server/.env` in dev) to run against an automatic in-memory MongoDB instance.
 
 ## Run Instructions
 
